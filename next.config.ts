@@ -8,9 +8,13 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
 ];
 
+// Cloudflare (OpenNext 1.20) ainda não suporta Cache Components/PPR: no build para a
+// Cloudflare (CF_BUILD=1, ver scripts/cf-build.mjs) eles ficam desligados. Na Vercel nada muda.
+const onCloudflare = process.env.CF_BUILD === "1";
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !onCloudflare,
+  partialPrefetching: !onCloudflare,
   poweredByHeader: false,
   turbopack: {
     root: path.resolve(__dirname),
